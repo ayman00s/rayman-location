@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact — Rayman Location</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', sans-serif; background: #f8f5ef; min-height: 100vh; }
+        .header { background: #0f1f3d; padding: 0 50px; height: 68px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #c9a84c; letter-spacing: 1px; }
+        .logo span { color: white; }
+        .back { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+        .back:hover { color: #c9a84c; }
+        .page { display: flex; justify-content: center; padding: 60px 50px; gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .box { background: white; border-radius: 16px; padding: 36px; flex: 1; box-shadow: 0 4px 24px rgba(15,31,61,0.10); border: 1px solid rgba(15,31,61,0.07); }
+        h1 { font-family: 'Playfair Display', serif; font-size: 24px; color: #0f1f3d; margin-bottom: 6px; }
+        .subtitle { color: #6b7280; font-size: 13px; margin-bottom: 24px; }
+        .divider { border: none; border-top: 1px solid #f1ede4; margin-bottom: 22px; }
+        .success { background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 12px 16px; color: #1a6b4a; font-size: 13px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: 13px; font-weight: 500; color: #0f1f3d; margin-bottom: 8px; }
+        textarea { width: 100%; padding: 13px 16px; border: 1.5px solid #e0dbd0; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: #0f1f3d; background: white; outline: none; resize: vertical; min-height: 130px; transition: border-color 0.2s; }
+        textarea:focus { border-color: #c9a84c; }
+        button[type=submit] { width: 100%; padding: 14px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+        button[type=submit]:hover { background: #1a3260; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 20px; color: #0f1f3d; margin-bottom: 18px; }
+        .msg-card { background: #f8f5ef; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+        .msg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .msg-name { font-size: 12px; font-weight: 600; color: #0f1f3d; }
+        .msg-date { font-size: 11px; color: #6b7280; }
+        .msg-text { font-size: 13px; color: #0f1f3d; line-height: 1.5; margin-bottom: 10px; }
+        .reply { background: #f0fdf4; border-left: 3px solid #1a6b4a; padding: 10px 12px; border-radius: 0 8px 8px 0; font-size: 12px; color: #1a6b4a; line-height: 1.5; }
+        .pending { font-size: 12px; color: #6b7280; font-style: italic; }
+        .empty-msg { text-align: center; color: #6b7280; font-size: 14px; padding: 30px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">RAYMAN <span>LOCATION</span></div>
+        <a href="/" class="back">← Back Home</a>
+    </div>
+
+    <div class="page">
+
+        <!-- FORMULAIRE -->
+        <div class="box">
+            <h1>Nous contacter</h1>
+            <p class="subtitle">Envoyez un message à notre équipe</p>
+            <hr class="divider">
+
+            {% if sent %}
+            <div class="success">✓ Votre message a été envoyé avec succès !</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Votre message</label>
+                    <textarea name="contenu" placeholder="Écrivez votre message ici..." required></textarea>
+                </div>
+                <button type="submit">Envoyer le message</button>
+            </form>
+        </div>
+
+        <!-- MES MESSAGES -->
+        <div class="box">
+            <h2>Mes messages</h2>
+            {% for message in messages %}
+            <div class="msg-card">
+                <div class="msg-header">
+                    <span class="msg-name">{{ message.expediteur }}</span>
+                    <span class="msg-date">{{ message.date|date:"d/m/Y H:i" }}</span>
+                </div>
+                <div class="msg-text">{{ message.contenu }}</div>
+                {% if message.reponse %}
+                    <div class="reply">✓ Admin : {{ message.reponse }}</div>
+                {% else %}
+                    <div class="pending">⏳ En attente de réponse...</div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div class="empty-msg">Vous n'avez encore envoyé aucun message.</div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</body>
+</html>
