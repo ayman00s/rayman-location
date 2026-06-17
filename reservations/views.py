@@ -4,6 +4,7 @@ from datetime import date, date as dt
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib.admin.views.decorators import staff_member_required
+import os
 
 
 def home(request):
@@ -386,7 +387,7 @@ def marquer_lu(request, notif_id):
 from django.http import JsonResponse
 import requests as req
 
-GITHUB_TOKEN = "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"
+GITHUB_TOKEN = os.environ.get('GITHUB_TOKEN', '')
 
 def chatbot(request):
     if request.method == 'POST':
