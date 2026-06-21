@@ -22,4 +22,13 @@ urlpatterns = [
     path('chatbot/', views.chatbot),
     path('contact/', views.contact),
     path('repondre/<int:message_id>/', views.repondre_message),
+    path('supprimer-item/<int:item_id>/', views.supprimer_item),
+    path('modifier-item/<int:item_id>/', views.modifier_item),
+    path('dashboard/items/', views.dashboard_items),
+    path('dashboard/reservations/', views.dashboard_reservations),
+    path('dashboard/paiements/', views.dashboard_paiements),
+    path('dashboard/users/', views.dashboard_users),
+    path('dashboard/historique/', views.dashboard_historique),
+    path('dashboard/messages/', views.dashboard_messages),
+    path('envoyer-message/<str:username>/', views.envoyer_message_client),
 ]

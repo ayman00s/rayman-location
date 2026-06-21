@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modifier un véhicule — Rayman Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', sans-serif; background: #f8f5ef; min-height: 100vh; }
+        .header { background: #0f1f3d; padding: 0 50px; height: 68px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #c9a84c; letter-spacing: 1px; text-decoration: none; }
+        .logo span { color: white; }
+        .nav { display: flex; align-items: center; gap: 10px; }
+        .btn-nav { text-decoration: none; padding: 7px 16px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+        .btn-outline { color: rgba(255,255,255,0.8); border: 1.5px solid rgba(255,255,255,0.2); background: transparent; }
+        .btn-outline:hover { border-color: #c9a84c; color: #c9a84c; background: rgba(201,168,76,0.08); }
+
+        .page { display: flex; justify-content: center; padding: 50px 20px; gap: 28px; max-width: 900px; margin: 0 auto; }
+
+        /* PREVIEW BOX */
+        .preview-box { width: 280px; flex-shrink: 0; align-self: flex-start; }
+        .current-img { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 24px rgba(15,31,61,0.10); border: 1px solid rgba(15,31,61,0.07); margin-bottom: 16px; }
+        .current-img h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #6b7280; margin-bottom: 12px; }
+        .img-preview { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; }
+        .img-placeholder { width: 100%; height: 180px; background: linear-gradient(135deg, #1a3260, #0f1f3d); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+        .item-info { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 24px rgba(15,31,61,0.10); border: 1px solid rgba(15,31,61,0.07); }
+        .info-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+        .info-lbl { color: #6b7280; }
+        .info-val { font-weight: 500; color: #0f1f3d; }
+
+        /* FORM BOX */
+        .form-box { background: white; border-radius: 16px; padding: 36px; flex: 1; box-shadow: 0 4px 24px rgba(15,31,61,0.10); border: 1px solid rgba(15,31,61,0.07); }
+        .form-box h1 { font-family: 'Playfair Display', serif; font-size: 26px; color: #0f1f3d; margin-bottom: 6px; }
+        .subtitle { color: #6b7280; font-size: 13px; margin-bottom: 28px; }
+        .divider { border: none; border-top: 1px solid #f1ede4; margin-bottom: 24px; }
+        .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #6b7280; margin-bottom: 14px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-size: 13px; font-weight: 500; color: #0f1f3d; margin-bottom: 8px; }
+        input[type=text], input[type=number], select { width: 100%; padding: 13px 16px; border: 1.5px solid #e0dbd0; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; color: #0f1f3d; background: white; outline: none; transition: border-color 0.2s; }
+        input:focus, select:focus { border-color: #c9a84c; box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+
+        /* CATEGORIES */
+        .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+        .cat-option { border: 2px solid #e0dbd0; border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .cat-option:hover { border-color: #c9a84c; }
+        .cat-option.selected { border-color: #0f1f3d; background: #0f1f3d; color: white; }
+        .cat-option input[type=radio] { display: none; }
+        .cat-icon { font-size: 22px; margin-bottom: 4px; }
+        .cat-name { font-size: 12px; font-weight: 500; }
+
+        /* FILE UPLOAD */
+        .file-upload { border: 2px dashed #e0dbd0; border-radius: 12px; padding: 24px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; }
+        .file-upload:hover { border-color: #c9a84c; background: rgba(201,168,76,0.03); }
+        .file-upload input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+        .file-icon { font-size: 28px; margin-bottom: 6px; }
+        .file-label { font-size: 13px; font-weight: 500; color: #0f1f3d; margin-bottom: 3px; }
+        .file-hint { font-size: 11px; color: #9ca3af; }
+
+        /* BUTTONS */
+        .btn-row { display: flex; gap: 12px; margin-top: 8px; }
+        .submit-btn { flex: 1; padding: 14px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+        .submit-btn:hover { background: #1a3260; transform: translateY(-1px); }
+        .cancel-btn { padding: 14px 24px; background: #f8f5ef; color: #6b7280; border: 1.5px solid #e0dbd0; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; transition: all 0.2s; }
+        .cancel-btn:hover { background: #f1ede4; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="/" class="logo">RAYMAN <span>ADMIN</span></a>
+        <div class="nav">
+            <a href="/dashboard/#items" class="btn-nav btn-outline">← Dashboard</a>
+        </div>
+    </div>
+
+    <div class="page">
+
+        <!-- PREVIEW -->
+        <div class="preview-box">
+            <div class="current-img">
+                <h3>Image actuelle</h3>
+                {% if item.image %}
+                    <img class="img-preview" src="{{ item.image.url }}" alt="{{ item.name }}" id="previewImg">
+                {% else %}
+                    <div class="img-placeholder" id="previewImg"></div>
+                {% endif %}
+            </div>
+            <div class="item-info">
+                <div class="info-row"><span class="info-lbl">Nom</span><span class="info-val">{{ item.name }}</span></div>
+                <div class="info-row"><span class="info-lbl">Prix</span><span class="info-val">{{ item.price }} MAD</span></div>
+                <div class="info-row"><span class="info-lbl">Catégorie</span><span class="info-val">{{ item.category }}</span></div>
+                <div class="info-row"><span class="info-lbl">Statut</span><span class="info-val">{% if item.available %}✅ Disponible{% else %}❌ Indisponible{% endif %}</span></div>
+            </div>
+        </div>
+
+        <!-- FORMULAIRE -->
+        <div class="form-box">
+            <h1>Modifier le véhicule</h1>
+            <p class="subtitle">Modifiez les informations du véhicule</p>
+            <hr class="divider">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <p class="section-label">Informations</p>
+                <div class="form-group">
+                    <label>Nom du véhicule</label>
+                    <input type="text" name="name" value="{{ item.name }}" required>
+                </div>
+                <div class="form-group">
+                    <label>Prix (MAD / jour)</label>
+                    <input type="number" name="price" value="{{ item.price }}" min="1" required>
+                </div>
+
+                <hr class="divider">
+                <p class="section-label">Catégorie</p>
+                <div class="cat-grid">
+                    {% for category in categories %}
+                    <div class="cat-option {% if category.id == item.category.id %}selected{% endif %}" onclick="selectCat(this, '{{ category.id }}')">
+                        <input type="radio" name="category" value="{{ category.id }}" {% if category.id == item.category.id %}checked{% endif %}>
+                        <div class="cat-icon">
+                            {% if category.name == '4x4' %}
+                            {% elif category.name == 'Berline' %}
+                            {% elif category.name == 'Van' %}
+                            {% elif category.name == 'SUV' %}
+                            {% elif category.name == 'Citadine' %}
+                            {% else %}{% endif %}
+                        </div>
+                        <div class="cat-name">{{ category.name }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <hr class="divider">
+                <p class="section-label">Nouvelle photo (optionnel)</p>
+                <div class="file-upload">
+                    <input type="file" name="image" accept="image/*" onchange="previewImage(this)">
+                    <div class="file-icon"></div>
+                    <div class="file-label">Cliquez pour changer la photo</div>
+                    <div class="file-hint">Laissez vide pour garder l'image actuelle</div>
+                </div>
+
+                <br>
+                <div class="btn-row">
+                    <button type="submit" class="submit-btn"> Sauvegarder les modifications</button>
+                    <a href="/dashboard/#items" class="cancel-btn">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function selectCat(el, id) {
+            document.querySelectorAll('.cat-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            el.querySelector('input').checked = true;
+        }
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('previewImg');
+                    if (preview.tagName === 'IMG') {
+                        preview.src = e.target.result;
+                    } else {
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.className = 'img-preview';
+                        img.id = 'previewImg';
+                        preview.parentNode.replaceChild(img, preview);
+                    }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+
+</body>
+</html>

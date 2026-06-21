@@ -1,0 +1,28 @@
+﻿# Environnements virtuels
+venv/
+env/
+*.venv/
+
+# Fichiers Python compilés
+__pycache__/
+*.pyc
+*.pyo
+
+# Bases de données
+db.sqlite3
+FakePaymentGateWay/payment_details.db
+
+# Fichiers sensibles
+.env
+*.log
+
+# Fichiers Django générés
+staticfiles/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

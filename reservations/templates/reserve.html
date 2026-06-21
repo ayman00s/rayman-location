@@ -7,81 +7,208 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'DM Sans', sans-serif; background: #f8f5ef; min-height: 100vh; }
         .header { background: #0f1f3d; padding: 0 50px; height: 68px; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #c9a84c; letter-spacing: 1px; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #c9a84c; letter-spacing: 1px; text-decoration: none; }
         .logo span { color: white; }
-        .back { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; transition: color 0.2s; }
-        .back:hover { color: #c9a84c; }
-        .page { display: flex; justify-content: center; padding: 60px 20px; }
-        .box { background: white; border-radius: 16px; padding: 40px; width: 100%; max-width: 480px; box-shadow: 0 4px 24px rgba(15,31,61,0.10); border: 1px solid rgba(15,31,61,0.07); }
-        .item-info { background: #f8f5ef; border-radius: 12px; padding: 16px; margin-bottom: 28px; display: flex; gap: 14px; align-items: center; }
-        .item-img { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; }
-        .item-placeholder { width: 70px; height: 70px; border-radius: 10px; background: #e8e0d0; display: flex; align-items: center; justify-content: center; font-size: 30px; }
-        .item-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: #0f1f3d; }
-        .item-price { font-size: 13px; color: #6b7280; margin-top: 2px; }
-        .item-category { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #c9a84c; background: rgba(201,168,76,0.1); padding: 2px 10px; border-radius: 20px; display: inline-block; margin-top: 4px; }
-        h1 { font-family: 'Playfair Display', serif; font-size: 22px; color: #0f1f3d; margin-bottom: 6px; }
+        .nav { display: flex; align-items: center; gap: 10px; }
+        .btn-nav { text-decoration: none; padding: 7px 16px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+        .btn-outline { color: rgba(255,255,255,0.8); border: 1.5px solid rgba(255,255,255,0.2); background: transparent; }
+        .btn-outline:hover { border-color: #c9a84c; color: #c9a84c; background: rgba(201,168,76,0.08); }
+        .btn-gold { background: #c9a84c; color: #0f1f3d; border: 1.5px solid #c9a84c; font-weight: 600; }
+        .btn-gold:hover { background: #e8c96e; border-color: #e8c96e; }
+        .btn-danger { color: rgba(255,100,100,0.8); border: 1.5px solid rgba(255,100,100,0.2); background: transparent; }
+        .btn-danger:hover { border-color: #f87171; color: #f87171; background: rgba(248,113,113,0.08); }
+        .user-badge { background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); color: #e8c96e; font-size: 13px; padding: 6px 14px; border-radius: 8px; font-weight: 500; }
+        .nav-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.15); margin: 0 4px; }
+        .page { display: flex; justify-content: center; padding: 40px 20px; gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .car-box { background: white; border-radius: 16px; padding: 28px; width: 340px; flex-shrink: 0; box-shadow: 0 4px 24px rgba(15,31,61,0.10); border: 1px solid rgba(15,31,61,0.07); align-self: flex-start; }
+        .car-img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; }
+        .car-placeholder { width: 100%; height: 200px; background: linear-gradient(135deg, #1a3260, #0f1f3d); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 64px; margin-bottom: 16px; }
+        .car-category { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #c9a84c; background: rgba(201,168,76,0.1); padding: 3px 12px; border-radius: 20px; display: inline-block; margin-bottom: 8px; }
+        .car-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #0f1f3d; margin-bottom: 8px; }
+        .car-price { font-size: 28px; font-weight: 700; color: #0f1f3d; }
+        .car-price span { font-size: 14px; color: #6b7280; font-weight: 300; }
+        .reserve-box { background: white; border-radius: 16px; padding: 32px; flex: 1; box-shadow: 0 4px 24px rgba(15,31,61,0.10); border: 1px solid rgba(15,31,61,0.07); }
+        .reserve-box h1 { font-family: 'Playfair Display', serif; font-size: 24px; color: #0f1f3d; margin-bottom: 6px; }
         .subtitle { color: #6b7280; font-size: 13px; margin-bottom: 24px; }
         .divider { border: none; border-top: 1px solid #f1ede4; margin-bottom: 24px; }
         .error-box { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; color: #b91c1c; font-size: 14px; }
-        .form-group { margin-bottom: 18px; }
-        label { display: block; font-size: 13px; font-weight: 500; color: #0f1f3d; margin-bottom: 8px; }
-        input[type=date] { width: 100%; padding: 13px 16px; border: 1.5px solid #e0dbd0; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; color: #0f1f3d; background: white; outline: none; transition: border-color 0.2s; }
-        input[type=date]:focus { border-color: #c9a84c; }
-        button[type=submit] { width: 100%; padding: 14px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
+        .calendar-section { margin-bottom: 24px; }
+        .calendar-section h3 { font-size: 13px; font-weight: 600; color: #0f1f3d; margin-bottom: 12px; }
+        .calendar { background: #f8f5ef; border-radius: 12px; padding: 16px; }
+        .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .cal-title { font-size: 14px; font-weight: 600; color: #0f1f3d; }
+        .cal-nav { background: none; border: none; cursor: pointer; color: #6b7280; font-size: 16px; padding: 4px 8px; border-radius: 6px; }
+        .cal-nav:hover { background: #e8e0d0; }
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .cal-day-name { text-align: center; font-size: 11px; font-weight: 600; color: #6b7280; padding: 4px; text-transform: uppercase; }
+        .cal-day { text-align: center; padding: 8px 4px; border-radius: 8px; font-size: 13px; cursor: pointer; transition: all 0.15s; }
+        .cal-day:hover:not(.booked):not(.past) { background: #c9a84c; color: white; }
+        .cal-day.past { color: #d1d5db; cursor: not-allowed; }
+        .cal-day.booked { background: #fef2f2; color: #b91c1c; cursor: not-allowed; font-weight: 600; text-decoration: line-through; }
+        .cal-day.selected-start, .cal-day.selected-end { background: #0f1f3d; color: #c9a84c; font-weight: 600; }
+        .cal-day.in-range { background: rgba(201,168,76,0.15); color: #0f1f3d; }
+        .cal-day.empty { cursor: default; }
+        .legend { display: flex; gap: 16px; margin-top: 10px; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #6b7280; }
+        .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+        .legend-dot.free { background: white; border: 1px solid #e0dbd0; }
+        .legend-dot.booked { background: #fef2f2; border: 1px solid #fca5a5; }
+        .legend-dot.selected { background: #0f1f3d; }
+        .total-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; display: none; }
+        .total-box.show { display: block; }
+        .total-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: #0f1f3d; }
+        .total-row.final { font-size: 18px; font-weight: 700; color: #1a6b4a; margin-top: 8px; padding-top: 8px; border-top: 1px solid #86efac; margin-bottom: 0; }
+        button[type=submit] { width: 100%; padding: 14px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.2s; }
         button[type=submit]:hover { background: #1a3260; }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <div class="logo">RAYMAN <span>LOCATION</span></div>
-        <a href="/" class="back">← Back Home</a>
+        <a href="/" class="logo">RAYMAN <span>LOCATION</span></a>
+        <div class="nav">
+            {% if user.is_staff %}
+            <a href="/dashboard/" class="btn-nav btn-gold"> Dashboard</a>
+            <div class="nav-divider"></div>
+            {% endif %}
+            <a href="/" class="btn-nav btn-outline"> Accueil</a>
+            <a href="/reservations/" class="btn-nav btn-outline"> Mes Réservations</a>
+            <div class="nav-divider"></div>
+            <span class="user-badge"> {{ request.user }}</span>
+            <a href="/profile/" class="btn-nav btn-outline">Profile</a>
+            <a href="/logout/" class="btn-nav btn-danger">Déconnexion</a>
+        </div>
     </div>
 
     <div class="page">
-        <div class="box">
+        <div class="car-box">
+            {% if item.image %}
+                <img class="car-img" src="{{ item.image.url }}" alt="{{ item.name }}">
+            {% else %}
+                <div class="car-placeholder"></div>
+            {% endif %}
+            <span class="car-category">{{ item.category }}</span>
+            <div class="car-name">{{ item.name }}</div>
+            <div class="car-price">{{ item.price }} MAD <span>/ jour</span></div>
+        </div>
 
-            <!-- Info de l'article -->
-            <div class="item-info">
-                {% if item.image %}
-                    <img class="item-img" src="{{ item.image.url }}" alt="{{ item.name }}">
-                {% elif item.category.name == 'car' %}
-                    <div class="item-placeholder">🚗</div>
-                {% elif item.category.name == 'book' %}
-                    <div class="item-placeholder">📚</div>
-                {% else %}
-                    <div class="item-placeholder">📦</div>
-                {% endif %}
-                <div>
-                    <div class="item-name">{{ item.name }}</div>
-                    <div class="item-price">{{ item.price }} MAD / jour</div>
-                    <span class="item-category">{{ item.category }}</span>
-                </div>
-            </div>
-
-            <h1>Réserver cet article</h1>
-            <p class="subtitle">Choisissez vos dates de location</p>
+        <div class="reserve-box">
+            <h1>Réserver ce véhicule</h1>
+            <p class="subtitle">Sélectionnez vos dates sur le calendrier</p>
             <hr class="divider">
-
             {% if error %}
             <div class="error-box">⚠ {{ error }}</div>
             {% endif %}
-
-            <form method="POST">
+            <div class="calendar-section">
+                <h3>📅 Calendrier de disponibilité</h3>
+                <div class="calendar">
+                    <div class="cal-header">
+                        <button class="cal-nav" onclick="prevMonth()">‹</button>
+                        <span class="cal-title" id="calTitle"></span>
+                        <button class="cal-nav" onclick="nextMonth()">›</button>
+                    </div>
+                    <div class="cal-grid" id="calGrid"></div>
+                </div>
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-dot free"></div> Disponible</div>
+                    <div class="legend-item"><div class="legend-dot booked"></div> Réservé</div>
+                    <div class="legend-item"><div class="legend-dot selected"></div> Sélectionné</div>
+                </div>
+            </div>
+            <div class="total-box" id="totalBox">
+                <div class="total-row"><span>Prix / jour</span><span>{{ item.price }} MAD</span></div>
+                <div class="total-row"><span>Nombre de jours</span><span id="nbJours">0</span></div>
+                <div class="total-row final"><span>Total</span><span id="totalPrice">0 MAD</span></div>
+            </div>
+            <form method="POST" id="reserveForm">
                 {% csrf_token %}
-                <div class="form-group">
-                    <label>Date de début</label>
-                    <input type="date" name="date_debut" required>
-                </div>
-                <div class="form-group">
-                    <label>Date de fin</label>
-                    <input type="date" name="date_fin" required>
-                </div>
-                <button type="submit">Confirmer la réservation</button>
+                <input type="hidden" name="date_debut" id="date_debut">
+                <input type="hidden" name="date_fin" id="date_fin">
+                <button type="submit" id="submitBtn" disabled style="opacity:0.5;">Sélectionnez vos dates</button>
             </form>
-
         </div>
     </div>
+
+    <script>
+        const reservedDates = [
+            {% for r in reserved_dates %}
+            { start: "{{ r.date_debut|date:'Y-m-d' }}", end: "{{ r.date_fin|date:'Y-m-d' }}" },
+            {% endfor %}
+        ];
+        const pricePerDay = {{ item.price }};
+        let currentYear, currentMonth;
+        let selectedStart = null, selectedEnd = null;
+        const today = new Date();
+        today.setHours(0,0,0,0);
+        function init() { currentYear = today.getFullYear(); currentMonth = today.getMonth(); renderCalendar(); }
+        function isBooked(date) { for (let r of reservedDates) { const start = new Date(r.start); const end = new Date(r.end); if (date >= start && date < end) return true; } return false; }
+        function isPast(date) { return date < today; }
+        function renderCalendar() {
+            const months = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+            document.getElementById('calTitle').textContent = months[currentMonth] + ' ' + currentYear;
+            const grid = document.getElementById('calGrid');
+            grid.innerHTML = '';
+            ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].forEach(d => { const el = document.createElement('div'); el.className = 'cal-day-name'; el.textContent = d; grid.appendChild(el); });
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            let startDow = firstDay.getDay();
+            if (startDow === 0) startDow = 7;
+            for (let i = 1; i < startDow; i++) { const el = document.createElement('div'); el.className = 'cal-day empty'; grid.appendChild(el); }
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            for (let d = 1; d <= daysInMonth; d++) {
+                const date = new Date(currentYear, currentMonth, d);
+                const el = document.createElement('div');
+                el.className = 'cal-day';
+                el.textContent = d;
+                if (isPast(date)) { el.classList.add('past'); }
+                else if (isBooked(date)) { el.classList.add('booked'); el.title = 'Déjà réservé'; }
+                else {
+                    el.onclick = () => selectDate(date);
+                    if (selectedStart && date.getTime() === selectedStart.getTime()) el.classList.add('selected-start');
+                    else if (selectedEnd && date.getTime() === selectedEnd.getTime()) el.classList.add('selected-end');
+                    else if (selectedStart && selectedEnd && date > selectedStart && date < selectedEnd) el.classList.add('in-range');
+                }
+                grid.appendChild(el);
+            }
+        }
+        function selectDate(date) {
+            if (!selectedStart || (selectedStart && selectedEnd)) { selectedStart = date; selectedEnd = null; }
+            else {
+                if (date <= selectedStart) { selectedStart = date; selectedEnd = null; }
+                else {
+                    let hasBooked = false;
+                    let check = new Date(selectedStart);
+                    check.setDate(check.getDate() + 1);
+                    while (check < date) { if (isBooked(check)) { hasBooked = true; break; } check.setDate(check.getDate() + 1); }
+                    if (hasBooked) { alert('Il y a des dates déjà réservées dans cette plage.'); selectedStart = date; selectedEnd = null; }
+                    else { selectedEnd = date; }
+                }
+            }
+            renderCalendar();
+            updateTotal();
+        }
+        function updateTotal() {
+            if (selectedStart && selectedEnd) {
+                const diff = (selectedEnd - selectedStart) / (1000 * 60 * 60 * 24);
+                const total = diff * pricePerDay;
+                document.getElementById('nbJours').textContent = diff;
+                document.getElementById('totalPrice').textContent = total + ' MAD';
+                document.getElementById('totalBox').classList.add('show');
+                document.getElementById('date_debut').value = selectedStart.toISOString().split('T')[0];
+                document.getElementById('date_fin').value = selectedEnd.toISOString().split('T')[0];
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('submitBtn').style.opacity = '1';
+                document.getElementById('submitBtn').textContent = 'Confirmer la réservation — ' + total + ' MAD';
+            } else {
+                document.getElementById('totalBox').classList.remove('show');
+                document.getElementById('submitBtn').disabled = true;
+                document.getElementById('submitBtn').style.opacity = '0.5';
+                document.getElementById('submitBtn').textContent = selectedStart ? 'Sélectionnez la date de fin' : 'Sélectionnez vos dates';
+            }
+        }
+        function prevMonth() { currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; } renderCalendar(); }
+        function nextMonth() { currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; } renderCalendar(); }
+        init();
+    </script>
 
 </body>
 </html>

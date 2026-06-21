@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Items — Rayman Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', sans-serif; background: #f8f5ef; display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+        .sidebar { background: #0f1f3d; padding: 28px 20px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; }
+        .sidebar-logo { font-family: 'Playfair Display', serif; font-size: 16px; color: #c9a84c; margin-bottom: 28px; letter-spacing: 1px; text-decoration: none; display: block; }
+        .sidebar-logo span { color: white; }
+        .nav-item { padding: 10px 14px; border-radius: 9px; color: rgba(255,255,255,0.6); font-size: 13px; display: flex; align-items: center; gap: 10px; text-decoration: none; transition: all 0.2s; }
+        .nav-item:hover, .nav-item.active { background: rgba(201,168,76,0.12); color: #c9a84c; }
+        .sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+        .back-btn { padding: 10px 14px; border-radius: 9px; color: rgba(255,255,255,0.4); font-size: 12px; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+        .back-btn:hover { color: #c9a84c; }
+        .logout-btn { padding: 10px 14px; border-radius: 9px; color: rgba(255,100,100,0.7); font-size: 12px; display: flex; align-items: center; gap: 8px; text-decoration: none; border: 1px solid rgba(255,100,100,0.2); }
+        .logout-btn:hover { color: #f87171; background: rgba(248,113,113,0.08); }
+        .main { padding: 36px; overflow: auto; }
+        .top-bar { margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; }
+        .top-bar h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: #0f1f3d; margin-bottom: 4px; }
+        .top-bar p { color: #6b7280; font-size: 14px; }
+        .section { background: white; border-radius: 12px; border: 1px solid rgba(15,31,61,0.07); box-shadow: 0 2px 12px rgba(15,31,61,0.06); overflow: hidden; }
+        .section-header { padding: 18px 24px; border-bottom: 1px solid #f1ede4; display: flex; justify-content: space-between; align-items: center; }
+        .section-header h2 { font-size: 15px; font-weight: 600; color: #0f1f3d; }
+        .add-btn { padding: 8px 18px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; display: inline-block; transition: background 0.2s; }
+        .add-btn:hover { background: #1a3260; }
+        .edit-btn { padding: 6px 14px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 7px; font-size: 12px; font-weight: 500; text-decoration: none; display: inline-block; }
+        .edit-btn:hover { background: #dbeafe; }
+        .del-btn { padding: 6px 14px; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 7px; font-size: 12px; font-weight: 500; text-decoration: none; display: inline-block; }
+        .del-btn:hover { background: #fee2e2; }
+        table { width: 100%; border-collapse: collapse; }
+        th { padding: 11px 24px; text-align: left; font-size: 11px; color: #6b7280; font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid #f1ede4; }
+        td { padding: 13px 24px; font-size: 13px; color: #0f1f3d; border-bottom: 1px solid #f8f5ef; }
+        tr:last-child td { border-bottom: none; }
+        .badge-green { background: #f0fdf4; color: #1a6b4a; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+        .badge-red { background: #fef2f2; color: #b91c1c; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+        .actions { display: flex; gap: 8px; align-items: center; }
+        .empty-row td { text-align: center; color: #6b7280; padding: 30px; }
+        .car-thumb { width: 50px; height: 40px; object-fit: cover; border-radius: 6px; }
+        .car-thumb-placeholder { width: 50px; height: 40px; background: linear-gradient(135deg, #1a3260, #0f1f3d); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="/" class="sidebar-logo">RAYMAN <span>ADMIN</span></a>
+        <a class="nav-item" href="/dashboard/">Dashboard</a>
+        <a class="nav-item active" href="/dashboard/items/"> Items</a>
+        <a class="nav-item" href="/dashboard/reservations/"> Réservations</a>
+        <a class="nav-item" href="/dashboard/paiements/"> Paiements</a>
+        <a class="nav-item" href="/dashboard/users/"> Utilisateurs</a>
+        <a class="nav-item" href="/dashboard/historique/"> Historique</a>
+        <a class="nav-item" href="/dashboard/messages/"> Messages</a>
+        <div class="sidebar-footer">
+            <a class="back-btn" href="/">← Back to site</a>
+            <a class="logout-btn" href="/logout/"> Déconnexion</a>
+        </div>
+    </div>
+    <div class="main">
+        <div class="top-bar">
+            <div>
+                <h1> Items</h1>
+                <p>{{ total_items }} véhicule{{ total_items|pluralize }} — {{ available_items }} disponible{{ available_items|pluralize }}</p>
+            </div>
+            <a href="/add-item/" class="add-btn">+ Ajouter un véhicule</a>
+        </div>
+        <div class="section">
+            <div class="section-header"><h2>Liste des véhicules</h2></div>
+            <table>
+                <tr><th>Photo</th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Statut</th><th>Actions</th></tr>
+                {% for item in items %}
+                <tr>
+                    <td>{% if item.image %}<img class="car-thumb" src="{{ item.image.url }}" alt="{{ item.name }}">{% else %}<div class="car-thumb-placeholder">🚗</div>{% endif %}</td>
+                    <td><strong>{{ item.name }}</strong></td>
+                    <td>{{ item.category }}</td>
+                    <td>{{ item.price }} MAD/j</td>
+                    <td>{% if item.available %}<span class="badge-green">✅ Disponible</span>{% else %}<span class="badge-red">❌ Indisponible</span>{% endif %}</td>
+                    <td>
+                        <div class="actions">
+                            <a href="/modifier-item/{{ item.id }}/" class="edit-btn"> Modifier</a>
+                            <a href="/supprimer-item/{{ item.id }}/" class="del-btn" onclick="return confirm('Supprimer {{ item.name }} ?')">🗑 Supprimer</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr class="empty-row"><td colspan="6">Aucun véhicule enregistré.</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

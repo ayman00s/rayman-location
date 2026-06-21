@@ -1,40 +1,61 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Reservations</title>
+    <title>Mes Réservations — Rayman Location</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'DM Sans', sans-serif; background: #f8f5ef; min-height: 100vh; }
         .header { background: #0f1f3d; padding: 0 50px; height: 68px; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #c9a84c; letter-spacing: 1px; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #c9a84c; letter-spacing: 1px; text-decoration: none; }
         .logo span { color: white; }
-        .back { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; transition: color 0.2s; }
-        .back:hover { color: #c9a84c; }
-        .page-header { padding: 40px 50px 24px; }
-        .page-header h1 { font-family: 'Playfair Display', serif; font-size: 32px; color: #0f1f3d; margin-bottom: 6px; }
+        .nav { display: flex; align-items: center; gap: 10px; }
+        .btn-nav { text-decoration: none; padding: 7px 16px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+        .btn-outline { color: rgba(255,255,255,0.8); border: 1.5px solid rgba(255,255,255,0.2); background: transparent; }
+        .btn-outline:hover { border-color: #c9a84c; color: #c9a84c; background: rgba(201,168,76,0.08); }
+        .btn-gold { background: #c9a84c; color: #0f1f3d; border: 1.5px solid #c9a84c; font-weight: 600; }
+        .btn-gold:hover { background: #e8c96e; border-color: #e8c96e; }
+        .btn-danger { color: rgba(255,100,100,0.8); border: 1.5px solid rgba(255,100,100,0.2); background: transparent; }
+        .btn-danger:hover { border-color: #f87171; color: #f87171; background: rgba(248,113,113,0.08); }
+        .user-badge { background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); color: #e8c96e; font-size: 13px; padding: 6px 14px; border-radius: 8px; font-weight: 500; }
+        .nav-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.15); margin: 0 4px; }
+        .page-header { padding: 40px 50px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .page-header h1 { font-family: 'Playfair Display', serif; font-size: 32px; color: #0f1f3d; margin-bottom: 4px; }
         .page-header p { color: #6b7280; font-size: 14px; }
-        .grid { padding: 0 50px 50px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
-        .card { background: white; border-radius: 14px; overflow: hidden; border: 1px solid rgba(15,31,61,0.07); box-shadow: 0 4px 20px rgba(15,31,61,0.08); transition: transform 0.2s; }
+        .new-btn { padding: 12px 24px; background: #0f1f3d; color: #c9a84c; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; transition: background 0.2s; }
+        .new-btn:hover { background: #1a3260; }
+        .grid { padding: 0 50px 50px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+        .card { background: white; border-radius: 16px; overflow: hidden; border: 1px solid rgba(15,31,61,0.07); box-shadow: 0 4px 20px rgba(15,31,61,0.08); transition: transform 0.2s; }
         .card:hover { transform: translateY(-3px); }
-        .card-img { width: 100%; height: 160px; object-fit: cover; display: block; }
-        .card-placeholder { width: 100%; height: 160px; background: #f1ede4; display: flex; align-items: center; justify-content: center; font-size: 52px; }
-        .card-body { padding: 20px; }
+        .card-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .card-placeholder { width: 100%; height: 180px; background: linear-gradient(135deg, #1a3260, #0f1f3d); display: flex; align-items: center; justify-content: center; font-size: 56px; }
+        .card-body { padding: 22px; }
         .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
-        .card-top h2 { font-family: 'Playfair Display', serif; font-size: 18px; color: #0f1f3d; }
-        .badge { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #c9a84c; background: rgba(201,168,76,0.1); padding: 3px 10px; border-radius: 20px; }
-        .details { border-top: 1px solid #f1ede4; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+        .card-top h2 { font-family: 'Playfair Display', serif; font-size: 20px; color: #0f1f3d; }
+        .cat-badge { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #c9a84c; background: rgba(201,168,76,0.1); padding: 3px 10px; border-radius: 20px; }
+        .statut { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 14px; }
+        .statut::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
+        .statut-en_attente { background: #fff7ed; color: #c2410c; }
+        .statut-validee { background: #eff6ff; color: #1d4ed8; }
+        .statut-payee { background: #f0fdf4; color: #1a6b4a; }
+        .statut-confirmee { background: #f0fdf4; color: #1a6b4a; }
+        .statut-cloturee { background: #f3f4f6; color: #6b7280; }
+        .statut-refusee { background: #fef2f2; color: #b91c1c; }
+        .details { background: #f8f5ef; border-radius: 10px; padding: 14px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
         .row { display: flex; justify-content: space-between; font-size: 13px; }
         .lbl { color: #6b7280; }
         .val { font-weight: 500; color: #0f1f3d; }
-        .pay-btn { width: 100%; padding: 11px; background: #1a6b4a; color: white; border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; display: block; text-align: center; text-decoration: none; transition: background 0.2s; margin-bottom: 10px; }
+        .pay-btn { width: 100%; padding: 12px; background: #1a6b4a; color: white; border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; display: block; text-align: center; text-decoration: none; transition: background 0.2s; margin-bottom: 10px; }
         .pay-btn:hover { background: #15573c; }
-        .del { width: 100%; padding: 11px; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; display: block; text-align: center; text-decoration: none; transition: background 0.2s; }
+        .del { width: 100%; padding: 10px; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; display: block; text-align: center; text-decoration: none; transition: background 0.2s; }
         .del:hover { background: #fee2e2; }
+        .steps { display: flex; gap: 4px; margin-bottom: 16px; }
+        .step { flex: 1; height: 4px; border-radius: 2px; background: #e0dbd0; }
+        .step.done { background: #c9a84c; }
+        .step.active { background: #0f1f3d; }
         .empty { grid-column: 1 / -1; text-align: center; padding: 80px 20px; color: #6b7280; }
         .empty p { font-size: 16px; margin-bottom: 20px; }
         .home-btn { display: inline-block; padding: 12px 28px; background: #0f1f3d; color: #c9a84c; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; }
-        /* TOAST */
         .toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 999; max-width: 360px; }
         .toast { background: white; border-radius: 12px; padding: 16px 18px; box-shadow: 0 8px 32px rgba(15,31,61,0.15); border-left: 4px solid #c9a84c; display: flex; flex-direction: column; gap: 10px; animation: slideIn 0.3s ease; }
         @keyframes slideIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
@@ -49,13 +70,27 @@
 <body>
 
     <div class="header">
-        <div class="logo">RAYMAN <span>LOCATION</span></div>
-        <a href="/" class="back">← Back Home</a>
+        <a href="/" class="logo">RAYMAN <span>LOCATION</span></a>
+        <div class="nav">
+            {% if user.is_staff %}
+            <a href="/dashboard/" class="btn-nav btn-gold"> Dashboard</a>
+            <div class="nav-divider"></div>
+            {% endif %}
+            <a href="/" class="btn-nav btn-outline"> Accueil</a>
+            <a href="/contact/" class="btn-nav btn-outline"> Contact</a>
+            <div class="nav-divider"></div>
+            <span class="user-badge"> {{ request.user }}</span>
+            <a href="/profile/" class="btn-nav btn-outline">Profile</a>
+            <a href="/logout/" class="btn-nav btn-danger">Déconnexion</a>
+        </div>
     </div>
 
     <div class="page-header">
-        <h1>Reservations List</h1>
-        <p>Gérez toutes vos locations en cours</p>
+        <div>
+            <h1>Mes Réservations</h1>
+            <p>Gérez toutes vos locations en cours</p>
+        </div>
+        <a href="/" class="new-btn">+ Nouvelle réservation</a>
     </div>
 
     <div class="grid">
@@ -63,45 +98,60 @@
         <div class="card">
             {% if reservation.item.image %}
                 <img class="card-img" src="{{ reservation.item.image.url }}" alt="{{ reservation.item.name }}">
-            {% elif reservation.item.category.name == 'car' %}
-                <div class="card-placeholder">🚗</div>
-            {% elif reservation.item.category.name == 'book' %}
-                <div class="card-placeholder">📚</div>
             {% else %}
-                <div class="card-placeholder">📦</div>
+                <div class="card-placeholder"></div>
             {% endif %}
             <div class="card-body">
                 <div class="card-top">
                     <h2>{{ reservation.item.name }}</h2>
-                    <span class="badge">{{ reservation.item.category }}</span>
+                    <span class="cat-badge">{{ reservation.item.category }}</span>
                 </div>
+                <div class="steps">
+                    <div class="step {% if reservation.statut in 'en_attente,validee,payee,confirmee,cloturee' %}done{% endif %}"></div>
+                    <div class="step {% if reservation.statut in 'validee,payee,confirmee,cloturee' %}done{% elif reservation.statut == 'en_attente' %}active{% endif %}"></div>
+                    <div class="step {% if reservation.statut in 'payee,confirmee,cloturee' %}done{% elif reservation.statut == 'validee' %}active{% endif %}"></div>
+                    <div class="step {% if reservation.statut in 'confirmee,cloturee' %}done{% elif reservation.statut == 'payee' %}active{% endif %}"></div>
+                    <div class="step {% if reservation.statut == 'cloturee' %}done{% elif reservation.statut == 'confirmee' %}active{% endif %}"></div>
+                </div>
+                <span class="statut statut-{{ reservation.statut }}">
+                    {% if reservation.statut == 'en_attente' %} En attente de validation
+                    {% elif reservation.statut == 'validee' %} Validée — En attente de paiement
+                    {% elif reservation.statut == 'payee' %} Payée — En attente de confirmation
+                    {% elif reservation.statut == 'confirmee' %} Location en cours
+                    {% elif reservation.statut == 'cloturee' %} Clôturée
+                    {% elif reservation.statut == 'refusee' %} Refusée
+                    {% endif %}
+                </span>
                 <div class="details">
-                    <div class="row"><span class="lbl">Customer</span><span class="val">{{ reservation.customer }}</span></div>
-                    <div class="row"><span class="lbl">Date début</span><span class="val">{{ reservation.date_debut }}</span></div>
-                    <div class="row"><span class="lbl">Date fin</span><span class="val">{{ reservation.date_fin }}</span></div>
-                    <div class="row"><span class="lbl">Statut</span><span class="val">{{ reservation.get_statut_display }}</span></div>
+                    <div class="row"><span class="lbl"> Date début</span><span class="val">{{ reservation.date_debut }}</span></div>
+                    <div class="row"><span class="lbl"> Date fin</span><span class="val">{{ reservation.date_fin }}</span></div>
+                    <div class="row"><span class="lbl"> Prix / jour</span><span class="val">{{ reservation.item.price }} MAD</span></div>
+                    {% if reservation.date_retour %}
+                    <div class="row"><span class="lbl"> Date retour</span><span class="val">{{ reservation.date_retour }}</span></div>
+                    {% endif %}
                 </div>
                 {% if reservation.statut == 'validee' %}
                     <a href="/payer/{{ reservation.id }}/" class="pay-btn">💳 Payer maintenant</a>
                 {% endif %}
-                <a href="/delete/{{ reservation.id }}/" class="del">Delete reservation</a>
+                {% if reservation.statut in 'en_attente,refusee,cloturee' %}
+                    <a href="/delete/{{ reservation.id }}/" class="del">🗑 Supprimer</a>
+                {% endif %}
             </div>
         </div>
         {% empty %}
         <div class="empty">
             <p>Vous n'avez aucune réservation pour le moment.</p>
-            <a href="/" class="home-btn">Voir les articles disponibles</a>
+            <a href="/" class="home-btn">Voir les véhicules disponibles</a>
         </div>
         {% endfor %}
     </div>
 
-    <!-- NOTIFICATIONS TOAST -->
     {% if notifications %}
     <div class="toast-container">
         {% for notif in notifications %}
         <div class="toast" id="toast-{{ notif.id }}">
             <div class="toast-header">
-                <span class="toast-icon">🔔</span>
+                <span class="toast-icon"></span>
                 <span class="toast-title">Notification</span>
             </div>
             <div class="toast-message">{{ notif.message }}</div>

@@ -7,58 +7,35 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'DM Sans', sans-serif; background: #f8f5ef; display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
         .sidebar { background: #0f1f3d; padding: 28px 20px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; }
-        .sidebar-logo { font-family: 'Playfair Display', serif; font-size: 16px; color: #c9a84c; margin-bottom: 28px; letter-spacing: 1px; }
+        .sidebar-logo { font-family: 'Playfair Display', serif; font-size: 16px; color: #c9a84c; margin-bottom: 28px; letter-spacing: 1px; text-decoration: none; display: block; }
         .sidebar-logo span { color: white; }
         .nav-item { padding: 10px 14px; border-radius: 9px; color: rgba(255,255,255,0.6); font-size: 13px; display: flex; align-items: center; gap: 10px; text-decoration: none; transition: all 0.2s; }
-        .nav-item:hover { background: rgba(201,168,76,0.12); color: #c9a84c; }
-        .sidebar-footer { margin-top: auto; }
+        .nav-item:hover, .nav-item.active { background: rgba(201,168,76,0.12); color: #c9a84c; }
+        .sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
         .back-btn { padding: 10px 14px; border-radius: 9px; color: rgba(255,255,255,0.4); font-size: 12px; display: flex; align-items: center; gap: 8px; text-decoration: none; transition: color 0.2s; }
         .back-btn:hover { color: #c9a84c; }
+        .logout-btn { padding: 10px 14px; border-radius: 9px; color: rgba(255,100,100,0.7); font-size: 12px; display: flex; align-items: center; gap: 8px; text-decoration: none; transition: all 0.2s; border: 1px solid rgba(255,100,100,0.2); }
+        .logout-btn:hover { color: #f87171; background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.4); }
         .main { padding: 36px; overflow: auto; }
         .top-bar { margin-bottom: 28px; }
         .top-bar h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: #0f1f3d; margin-bottom: 4px; }
         .top-bar p { color: #6b7280; font-size: 14px; }
         .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
         .stats-2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
-        .stat { background: white; border-radius: 12px; padding: 20px; border: 1px solid rgba(15,31,61,0.07); box-shadow: 0 2px 12px rgba(15,31,61,0.06); }
+        .stat { background: white; border-radius: 12px; padding: 20px; border: 1px solid rgba(15,31,61,0.07); box-shadow: 0 2px 12px rgba(15,31,61,0.06); cursor: pointer; transition: transform 0.2s; text-decoration: none; display: block; }
+        .stat:hover { transform: translateY(-2px); }
         .stat-label { font-size: 11px; color: #6b7280; font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
         .stat-value { font-size: 32px; font-weight: 700; color: #0f1f3d; }
         .stat-value.gold { color: #c9a84c; }
         .stat-value.orange { color: #c2410c; }
         .stat-value.green { color: #1a6b4a; }
         .stat-value.gray { color: #6b7280; }
-        .section { background: white; border-radius: 12px; border: 1px solid rgba(15,31,61,0.07); box-shadow: 0 2px 12px rgba(15,31,61,0.06); margin-bottom: 24px; overflow: hidden; scroll-margin-top: 20px; }
-        .section-header { padding: 18px 24px; border-bottom: 1px solid #f1ede4; display: flex; justify-content: space-between; align-items: center; }
-        .section-header h2 { font-size: 15px; font-weight: 600; color: #0f1f3d; }
-        .add-btn { padding: 8px 18px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s; }
-        .add-btn:hover { background: #1a3260; }
-        .pay-btn { padding: 8px 18px; background: #1a6b4a; color: white; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s; }
-        .pay-btn:hover { background: #15573c; }
-        table { width: 100%; border-collapse: collapse; }
-        th { padding: 11px 24px; text-align: left; font-size: 11px; color: #6b7280; font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid #f1ede4; }
-        td { padding: 13px 24px; font-size: 13px; color: #0f1f3d; border-bottom: 1px solid #f8f5ef; }
-        tr:last-child td { border-bottom: none; }
-        .badge-green { background: #f0fdf4; color: #1a6b4a; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
-        .badge-blue { background: #eff6ff; color: #1d4ed8; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
-        .badge-orange { background: #fff7ed; color: #c2410c; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
-        .badge-red { background: #fef2f2; color: #b91c1c; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
-        .badge-gray { background: #f3f4f6; color: #6b7280; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
-        .del-btn { padding: 6px 14px; background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 7px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s; }
-        .del-btn:hover { background: #fee2e2; }
-        .actions { display: flex; gap: 8px; align-items: center; }
-        .empty-row td { text-align: center; color: #6b7280; padding: 30px; }
-        /* Messages */
-        .msg-card { background: #f8f5ef; border-radius: 10px; padding: 16px; margin: 12px 24px; }
-        .msg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .msg-name { font-size: 13px; font-weight: 600; color: #0f1f3d; }
-        .msg-date { font-size: 11px; color: #6b7280; }
-        .msg-text { font-size: 13px; color: #0f1f3d; line-height: 1.5; margin-bottom: 12px; }
-        .reply-form { display: flex; gap: 8px; }
-        .reply-form input { flex: 1; padding: 8px 12px; border: 1.5px solid #e0dbd0; border-radius: 9px; font-size: 13px; color: #0f1f3d; outline: none; font-family: 'DM Sans', sans-serif; }
-        .reply-form input:focus { border-color: #c9a84c; }
-        .reply-form button { padding: 8px 16px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 9px; font-size: 13px; font-weight: 500; cursor: pointer; }
-        .reply-done { background: #f0fdf4; border-left: 3px solid #1a6b4a; padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 12px; color: #1a6b4a; }
-        /* TOAST */
+        .quick-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+        .quick-card { background: white; border-radius: 12px; padding: 24px; border: 1px solid rgba(15,31,61,0.07); box-shadow: 0 2px 12px rgba(15,31,61,0.06); text-decoration: none; color: #0f1f3d; transition: all 0.2s; display: flex; align-items: center; gap: 16px; }
+        .quick-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,31,61,0.12); border-color: #c9a84c; }
+        .quick-icon { font-size: 28px; }
+        .quick-title { font-size: 14px; font-weight: 600; color: #0f1f3d; margin-bottom: 2px; }
+        .quick-sub { font-size: 12px; color: #6b7280; }
         .toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 10px; z-index: 999; max-width: 360px; }
         .toast { background: white; border-radius: 12px; padding: 16px 18px; box-shadow: 0 8px 32px rgba(15,31,61,0.15); border-left: 4px solid #c9a84c; display: flex; flex-direction: column; gap: 10px; animation: slideIn 0.3s ease; }
         @keyframes slideIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
@@ -66,256 +43,61 @@
         .toast-icon { font-size: 18px; }
         .toast-title { font-size: 13px; font-weight: 600; color: #0f1f3d; }
         .toast-message { font-size: 12px; color: #6b7280; line-height: 1.5; }
-        .toast-btn { align-self: flex-end; padding: 6px 16px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 7px; font-size: 12px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s; }
+        .toast-btn { align-self: flex-end; padding: 6px 16px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 7px; font-size: 12px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; }
         .toast-btn:hover { background: #1a3260; }
     </style>
 </head>
 <body>
-
     <div class="sidebar">
-        <div class="sidebar-logo">RAYMAN <span>ADMIN</span></div>
-        <a class="nav-item" href="#stats">📊 Dashboard</a>
-        <a class="nav-item" href="#items">📦 Items</a>
-        <a class="nav-item" href="#reservations">📅 Reservations</a>
-        <a class="nav-item" href="#users">👥 Users</a>
-        <a class="nav-item" href="#messages">✉️ Messages</a>
+        <a href="/" class="sidebar-logo">RAYMAN <span>ADMIN</span></a>
+        <a class="nav-item active" href="/dashboard/"> Dashboard</a>
+        <a class="nav-item" href="/dashboard/items/"> Items</a>
+        <a class="nav-item" href="/dashboard/reservations/"> Réservations</a>
+        <a class="nav-item" href="/dashboard/paiements/"> Paiements</a>
+        <a class="nav-item" href="/dashboard/users/"> Utilisateurs</a>
+        <a class="nav-item" href="/dashboard/historique/"> Historique</a>
+        <a class="nav-item" href="/dashboard/messages/"> Messages</a>
         <div class="sidebar-footer">
             <a class="back-btn" href="/">← Back to site</a>
+            <a class="logout-btn" href="/logout/"> Déconnexion</a>
         </div>
     </div>
-
     <div class="main">
         <div class="top-bar">
             <h1>Dashboard</h1>
-            <p>Welcome, {{ request.user }}</p>
+            <p>Bienvenue, {{ request.user }} — Vue d'ensemble</p>
         </div>
-
-        <!-- STATS ROW 1 -->
-        <div class="stats" id="stats">
-            <div class="stat">
-                <div class="stat-label">Total Items</div>
-                <div class="stat-value">{{ total_items }}</div>
-            </div>
-            <div class="stat">
-                <div class="stat-label">Disponibles</div>
-                <div class="stat-value gold">{{ available_items }}</div>
-            </div>
-            <div class="stat">
-                <div class="stat-label">Total Réservations</div>
-                <div class="stat-value">{{ total_reservations }}</div>
-            </div>
-            <div class="stat">
-                <div class="stat-label">Utilisateurs</div>
-                <div class="stat-value">{{ total_users }}</div>
-            </div>
+        <div class="stats">
+            <a href="/dashboard/items/" class="stat"><div class="stat-label">Total Items</div><div class="stat-value">{{ total_items }}</div></a>
+            <a href="/dashboard/items/" class="stat"><div class="stat-label">Disponibles</div><div class="stat-value gold">{{ available_items }}</div></a>
+            <a href="/dashboard/reservations/" class="stat"><div class="stat-label">Total Réservations</div><div class="stat-value">{{ total_reservations }}</div></a>
+            <a href="/dashboard/users/" class="stat"><div class="stat-label">Utilisateurs</div><div class="stat-value">{{ total_users }}</div></a>
         </div>
-
-        <!-- STATS ROW 2 -->
         <div class="stats-2">
-            <div class="stat">
-                <div class="stat-label">En attente</div>
-                <div class="stat-value orange">{{ reservations_en_attente }}</div>
-            </div>
-            <div class="stat">
-                <div class="stat-label">Locations en cours</div>
-                <div class="stat-value green">{{ locations_en_cours }}</div>
-            </div>
-            <div class="stat">
-                <div class="stat-label">Retours enregistrés</div>
-                <div class="stat-value gray">{{ retours_enregistres }}</div>
-            </div>
-            <div class="stat">
-                <div class="stat-label">Paiements reçus</div>
-                <div class="stat-value gold">{{ total_paiements }}</div>
-            </div>
+            <a href="/dashboard/reservations/" class="stat"><div class="stat-label">En attente</div><div class="stat-value orange">{{ reservations_en_attente }}</div></a>
+            <a href="/dashboard/reservations/" class="stat"><div class="stat-label">Locations en cours</div><div class="stat-value green">{{ locations_en_cours }}</div></a>
+            <a href="/dashboard/reservations/" class="stat"><div class="stat-label">Retours enregistrés</div><div class="stat-value gray">{{ retours_enregistres }}</div></a>
+            <a href="/dashboard/paiements/" class="stat"><div class="stat-label">Paiements reçus</div><div class="stat-value gold">{{ total_paiements }}</div></a>
         </div>
-
-        <!-- ITEMS TABLE -->
-        <div class="section" id="items">
-            <div class="section-header">
-                <h2>Items</h2>
-                <a href="/add-item/" class="add-btn">+ Add Item</a>
-            </div>
-            <table>
-                <tr><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Action</th></tr>
-                {% for item in items %}
-                <tr>
-                    <td>{{ item.name }}</td>
-                    <td>{{ item.category }}</td>
-                    <td>{{ item.price }} MAD</td>
-                    <td>
-                        {% if item.available %}
-                            <span class="badge-green">Available</span>
-                        {% else %}
-                            <span class="badge-red">Unavailable</span>
-                        {% endif %}
-                    </td>
-                    <td><a href="/admin/reservations/item/{{ item.id }}/delete/" class="del-btn">Delete</a></td>
-                </tr>
-                {% empty %}
-                <tr class="empty-row"><td colspan="5">No items yet.</td></tr>
-                {% endfor %}
-            </table>
+        <div class="quick-links">
+            <a href="/dashboard/items/" class="quick-card"><div class="quick-icon">📦</div><div><div class="quick-title">Gérer les Items</div><div class="quick-sub">Ajouter, modifier, supprimer</div></div></a>
+            <a href="/dashboard/reservations/" class="quick-card"><div class="quick-icon">📅</div><div><div class="quick-title">Gérer les Réservations</div><div class="quick-sub">Valider, refuser, clôturer</div></div></a>
+            <a href="/dashboard/paiements/" class="quick-card"><div class="quick-icon">💳</div><div><div class="quick-title">Voir les Paiements</div><div class="quick-sub">Historique des paiements</div></div></a>
+            <a href="/dashboard/users/" class="quick-card"><div class="quick-icon">👥</div><div><div class="quick-title">Utilisateurs</div><div class="quick-sub">Liste des membres</div></div></a>
+            <a href="/dashboard/historique/" class="quick-card"><div class="quick-icon">📋</div><div><div class="quick-title">Historique</div><div class="quick-sub">Toutes les opérations</div></div></a>
+            <a href="/dashboard/messages/" class="quick-card"><div class="quick-icon">✉️</div><div><div class="quick-title">Messages clients</div><div class="quick-sub">Répondre aux messages</div></div></a>
         </div>
-
-        <!-- RESERVATIONS TABLE -->
-        <div class="section" id="reservations">
-            <div class="section-header">
-                <h2>Reservations</h2>
-            </div>
-            <table>
-                <tr><th>Customer</th><th>Item</th><th>Date début</th><th>Date fin</th><th>Date retour</th><th>Statut</th><th>Action</th></tr>
-                {% for reservation in reservations %}
-                <tr>
-                    <td>{{ reservation.customer }}</td>
-                    <td>{{ reservation.item.name }}</td>
-                    <td>{{ reservation.date_debut }}</td>
-                    <td>{{ reservation.date_fin }}</td>
-                    <td>{{ reservation.date_retour|default:"—" }}</td>
-                    <td>
-                        {% if reservation.statut == 'en_attente' %}
-                            <span class="badge-orange">En attente</span>
-                        {% elif reservation.statut == 'validee' %}
-                            <span class="badge-blue">Validée</span>
-                        {% elif reservation.statut == 'payee' %}
-                            <span class="badge-green">Payée</span>
-                        {% elif reservation.statut == 'confirmee' %}
-                            <span class="badge-green">Confirmée</span>
-                        {% elif reservation.statut == 'cloturee' %}
-                            <span class="badge-gray">Clôturée</span>
-                        {% elif reservation.statut == 'refusee' %}
-                            <span class="badge-red">Refusée</span>
-                        {% endif %}
-                    </td>
-                    <td>
-                        <div class="actions">
-                            {% if reservation.statut == 'en_attente' %}
-                                <a href="/valider/{{ reservation.id }}/" class="add-btn">✓ Valider</a>
-                                <a href="/refuser/{{ reservation.id }}/" class="del-btn">✕ Refuser</a>
-                            {% elif reservation.statut == 'validee' %}
-                                <span style="color:#6b7280;font-size:12px;">En attente de paiement</span>
-                            {% elif reservation.statut == 'payee' %}
-                                <a href="/confirmer/{{ reservation.id }}/" class="pay-btn">✓ Confirmer paiement</a>
-                            {% elif reservation.statut == 'confirmee' %}
-                                <a href="/cloturer/{{ reservation.id }}/" class="add-btn">🔒 Clôturer</a>
-                            {% else %}
-                                <a href="/delete/{{ reservation.id }}/" class="del-btn">Delete</a>
-                            {% endif %}
-                        </div>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr class="empty-row"><td colspan="7">No reservations yet.</td></tr>
-                {% endfor %}
-            </table>
-        </div>
-
-        <!-- PAIEMENTS TABLE -->
-        <div class="section" id="paiements">
-            <div class="section-header">
-                <h2>💳 Paiements</h2>
-            </div>
-            <table>
-                <tr><th>Client</th><th>Article</th><th>Montant</th><th>Mode</th><th>Statut</th><th>Date</th></tr>
-                {% for paiement in paiements %}
-                <tr>
-                    <td>{{ paiement.reservation.customer }}</td>
-                    <td>{{ paiement.reservation.item.name }}</td>
-                    <td>{{ paiement.montant }} MAD</td>
-                    <td>{{ paiement.get_mode_display }}</td>
-                    <td><span class="badge-green">{{ paiement.get_statut_display }}</span></td>
-                    <td>{{ paiement.date_paiement|date:"d/m/Y" }}</td>
-                </tr>
-                {% empty %}
-                <tr class="empty-row"><td colspan="6">Aucun paiement enregistré.</td></tr>
-                {% endfor %}
-            </table>
-        </div>
-
-        <!-- USERS TABLE -->
-        <div class="section" id="users">
-            <div class="section-header">
-                <h2>Users</h2>
-            </div>
-            <table>
-                <tr><th>Username</th><th>Email</th><th>Staff</th></tr>
-                {% for user in users %}
-                <tr>
-                    <td>{{ user.username }}</td>
-                    <td>{{ user.email|default:"—" }}</td>
-                    <td>{% if user.is_staff %}<span class="badge-green">Admin</span>{% else %}<span class="badge-red">User</span>{% endif %}</td>
-                </tr>
-                {% empty %}
-                <tr class="empty-row"><td colspan="3">No users yet.</td></tr>
-                {% endfor %}
-            </table>
-        </div>
-
-        <!-- HISTORIQUE TABLE -->
-        <div class="section" id="historique">
-            <div class="section-header">
-                <h2>📋 Historique des opérations</h2>
-            </div>
-            <table>
-                <tr><th>Action</th><th>Article</th><th>Client</th><th>Effectué par</th><th>Date</th></tr>
-                {% for h in historique %}
-                <tr>
-                    <td>{{ h.action }}</td>
-                    <td>{{ h.reservation.item.name }}</td>
-                    <td>{{ h.reservation.customer }}</td>
-                    <td>{{ h.effectue_par }}</td>
-                    <td>{{ h.date|date:"d/m/Y H:i" }}</td>
-                </tr>
-                {% empty %}
-                <tr class="empty-row"><td colspan="5">Aucune action enregistrée.</td></tr>
-                {% endfor %}
-            </table>
-        </div>
-
-        <!-- MESSAGES TABLE -->
-        <div class="section" id="messages">
-            <div class="section-header">
-                <h2>✉️ Messages clients</h2>
-            </div>
-            {% for message in messages_clients %}
-            <div class="msg-card">
-                <div class="msg-header">
-                    <span class="msg-name">{{ message.expediteur }}</span>
-                    <span class="msg-date">{{ message.date|date:"d/m/Y H:i" }}</span>
-                </div>
-                <div class="msg-text">{{ message.contenu }}</div>
-                {% if message.reponse %}
-                    <div class="reply-done">✓ Répondu : {{ message.reponse }}</div>
-                {% else %}
-                    <form method="POST" action="/repondre/{{ message.id }}/" class="reply-form">
-                        {% csrf_token %}
-                        <input type="text" name="reponse" placeholder="Votre réponse..." required>
-                        <button type="submit">Répondre</button>
-                    </form>
-                {% endif %}
-            </div>
-            {% empty %}
-            <div style="text-align:center;color:#6b7280;padding:30px;font-size:13px;">Aucun message reçu.</div>
-            {% endfor %}
-        </div>
-
     </div>
-
-    <!-- NOTIFICATIONS TOAST -->
     {% if notifications %}
     <div class="toast-container">
         {% for notif in notifications %}
         <div class="toast" id="toast-{{ notif.id }}">
-            <div class="toast-header">
-                <span class="toast-icon">🔔</span>
-                <span class="toast-title">Notification</span>
-            </div>
+            <div class="toast-header"><span class="toast-icon"></span><span class="toast-title">Notification</span></div>
             <div class="toast-message">{{ notif.message }}</div>
             <a href="/marquer-lu/{{ notif.id }}/" class="toast-btn">✓ Compris</a>
         </div>
         {% endfor %}
     </div>
     {% endif %}
-
 </body>
 </html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Messages — Rayman Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', sans-serif; background: #f8f5ef; display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+        .sidebar { background: #0f1f3d; padding: 28px 20px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; }
+        .sidebar-logo { font-family: 'Playfair Display', serif; font-size: 16px; color: #c9a84c; margin-bottom: 28px; letter-spacing: 1px; text-decoration: none; display: block; }
+        .sidebar-logo span { color: white; }
+        .nav-item { padding: 10px 14px; border-radius: 9px; color: rgba(255,255,255,0.6); font-size: 13px; display: flex; align-items: center; gap: 10px; text-decoration: none; transition: all 0.2s; }
+        .nav-item:hover, .nav-item.active { background: rgba(201,168,76,0.12); color: #c9a84c; }
+        .sidebar-footer { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+        .back-btn { padding: 10px 14px; border-radius: 9px; color: rgba(255,255,255,0.4); font-size: 12px; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+        .back-btn:hover { color: #c9a84c; }
+        .logout-btn { padding: 10px 14px; border-radius: 9px; color: rgba(255,100,100,0.7); font-size: 12px; display: flex; align-items: center; gap: 8px; text-decoration: none; border: 1px solid rgba(255,100,100,0.2); }
+        .logout-btn:hover { color: #f87171; background: rgba(248,113,113,0.08); }
+        .main { padding: 36px; overflow: auto; }
+        .top-bar { margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center; }
+        .top-bar h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: #0f1f3d; margin-bottom: 4px; }
+        .top-bar p { color: #6b7280; font-size: 14px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .section { background: white; border-radius: 12px; border: 1px solid rgba(15,31,61,0.07); box-shadow: 0 2px 12px rgba(15,31,61,0.06); overflow: hidden; }
+        .section-header { padding: 18px 24px; border-bottom: 1px solid #f1ede4; display: flex; justify-content: space-between; align-items: center; }
+        .section-header h2 { font-size: 15px; font-weight: 600; color: #0f1f3d; }
+        .msg-card { background: #f8f5ef; border-radius: 10px; padding: 16px; margin: 12px 24px; }
+        .msg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .msg-name { font-size: 13px; font-weight: 600; color: #0f1f3d; }
+        .msg-date { font-size: 11px; color: #6b7280; }
+        .msg-text { font-size: 13px; color: #0f1f3d; line-height: 1.5; margin-bottom: 12px; }
+        .reply-form { display: flex; gap: 8px; }
+        .reply-form input { flex: 1; padding: 8px 12px; border: 1.5px solid #e0dbd0; border-radius: 9px; font-size: 13px; color: #0f1f3d; outline: none; font-family: 'DM Sans', sans-serif; }
+        .reply-form input:focus { border-color: #c9a84c; }
+        .reply-form button { padding: 8px 16px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 9px; font-size: 13px; font-weight: 500; cursor: pointer; }
+        .reply-done { background: #f0fdf4; border-left: 3px solid #1a6b4a; padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 12px; color: #1a6b4a; }
+        .empty-msg { text-align: center; color: #6b7280; padding: 40px; font-size: 13px; }
+
+        /* ENVOYER MESSAGE CLIENT */
+        .send-section { background: white; border-radius: 12px; border: 1px solid rgba(15,31,61,0.07); box-shadow: 0 2px 12px rgba(15,31,61,0.06); padding: 24px; margin-bottom: 24px; }
+        .send-section h2 { font-size: 15px; font-weight: 600; color: #0f1f3d; margin-bottom: 16px; }
+        .send-row { display: flex; gap: 12px; align-items: flex-end; }
+        .send-group { flex: 1; }
+        .send-group label { display: block; font-size: 12px; font-weight: 500; color: #6b7280; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.6px; }
+        .send-group select, .send-group textarea { width: 100%; padding: 10px 14px; border: 1.5px solid #e0dbd0; border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: #0f1f3d; outline: none; transition: border-color 0.2s; }
+        .send-group select:focus, .send-group textarea:focus { border-color: #c9a84c; }
+        .send-group textarea { resize: none; height: 70px; }
+        .send-btn { padding: 10px 20px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 9px; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+        .send-btn:hover { background: #1a3260; }
+        .msg-sent-badge { font-size: 11px; font-weight: 600; color: #c9a84c; background: rgba(201,168,76,0.1); padding: 2px 8px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="/" class="sidebar-logo">RAYMAN <span>ADMIN</span></a>
+        <a class="nav-item" href="/dashboard/">Dashboard</a>
+        <a class="nav-item" href="/dashboard/items/"> Items</a>
+        <a class="nav-item" href="/dashboard/reservations/">Réservations</a>
+        <a class="nav-item" href="/dashboard/paiements/"> Paiements</a>
+        <a class="nav-item" href="/dashboard/users/"> Utilisateurs</a>
+        <a class="nav-item" href="/dashboard/historique/"> Historique</a>
+        <a class="nav-item active" href="/dashboard/messages/"> Messages</a>
+        <div class="sidebar-footer">
+            <a class="back-btn" href="/">← Back to site</a>
+            <a class="logout-btn" href="/logout/"> Déconnexion</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="top-bar">
+            <div>
+                <h1>✉️ Messages</h1>
+                <p>{{ total_messages }} message{{ total_messages|pluralize }} reçu{{ total_messages|pluralize }}</p>
+            </div>
+        </div>
+
+        <!-- ENVOYER MESSAGE À UN CLIENT -->
+        <div class="send-section">
+            <h2>📤 Envoyer un message à un client</h2>
+            <form method="POST" action="/envoyer-message/placeholder/" id="sendForm">
+                {% csrf_token %}
+                <div class="send-row">
+                    <div class="send-group">
+                        <label>Client</label>
+                        <select id="clientSelect" onchange="updateAction(this)">
+                            <option value="">-- Sélectionner un client --</option>
+                            {% for user in users %}
+                            {% if not user.is_staff %}
+                            <option value="{{ user.username }}"> {{ user.username }}</option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="send-group" style="flex:2">
+                        <label>Message</label>
+                        <textarea name="contenu" placeholder="Votre message au client..." required></textarea>
+                    </div>
+                    <button type="submit" class="send-btn">Envoyer</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- GRILLE MESSAGES -->
+        <div class="grid">
+            <!-- MESSAGES REÇUS DES CLIENTS -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> Messages reçus des clients</h2>
+                </div>
+                {% for message in messages_clients %}
+                <div class="msg-card">
+                    <div class="msg-header">
+                        <span class="msg-name">{{ message.expediteur }}</span>
+                        <span class="msg-date">{{ message.date|date:"d/m/Y H:i" }}</span>
+                    </div>
+                    <div class="msg-text">{{ message.contenu }}</div>
+                    {% if message.reponse %}
+                        <div class="reply-done">✓ Répondu : {{ message.reponse }}</div>
+                    {% else %}
+                        <form method="POST" action="/repondre/{{ message.id }}/" class="reply-form">
+                            {% csrf_token %}
+                            <input type="text" name="reponse" placeholder="Votre réponse..." required>
+                            <button type="submit">Répondre</button>
+                        </form>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <div class="empty-msg">Aucun message reçu.</div>
+                {% endfor %}
+            </div>
+
+            <!-- MESSAGES ENVOYÉS AUX CLIENTS -->
+            <div class="section">
+                <div class="section-header">
+                    <h2> Messages envoyés aux clients</h2>
+                </div>
+                {% for message in messages_envoyes %}
+                <div class="msg-card">
+                    <div class="msg-header">
+                        <span class="msg-name">→ <span class="msg-sent-badge">{{ message.destinataire }}</span></span>
+                        <span class="msg-date">{{ message.date|date:"d/m/Y H:i" }}</span>
+                    </div>
+                    <div class="msg-text">{{ message.contenu }}</div>
+                </div>
+                {% empty %}
+                <div class="empty-msg">Aucun message envoyé.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateAction(select) {
+            const username = select.value;
+            if (username) {
+                document.getElementById('sendForm').action = '/envoyer-message/' + username + '/';
+            }
+        }
+    </script>
+</body>
+</html>

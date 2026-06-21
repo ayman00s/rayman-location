@@ -1,68 +1,180 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Ajouter un article — Rayman Admin</title>
+    <title>Ajouter un véhicule — Rayman Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'DM Sans', sans-serif; background: #f8f5ef; min-height: 100vh; }
+
         .header { background: #0f1f3d; padding: 0 50px; height: 68px; display: flex; justify-content: space-between; align-items: center; }
         .logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #c9a84c; letter-spacing: 1px; }
         .logo span { color: white; }
-        .back { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; transition: color 0.2s; }
-        .back:hover { color: #c9a84c; }
-        .page { display: flex; justify-content: center; padding: 60px 20px; }
-        .box { background: white; border-radius: 16px; padding: 40px; width: 100%; max-width: 500px; box-shadow: 0 4px 24px rgba(15,31,61,0.10); border: 1px solid rgba(15,31,61,0.07); }
-        h1 { font-family: 'Playfair Display', serif; font-size: 24px; color: #0f1f3d; margin-bottom: 6px; }
+        .nav { display: flex; align-items: center; gap: 24px; }
+        .nav a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+        .nav a:hover { color: #c9a84c; }
+
+        .page { display: flex; justify-content: center; padding: 50px 20px; gap: 28px; max-width: 900px; margin: 0 auto; }
+
+        /* FORM BOX */
+        .form-box { background: white; border-radius: 16px; padding: 36px; flex: 1; box-shadow: 0 4px 24px rgba(15,31,61,0.10); border: 1px solid rgba(15,31,61,0.07); }
+        .form-box h1 { font-family: 'Playfair Display', serif; font-size: 26px; color: #0f1f3d; margin-bottom: 6px; }
         .subtitle { color: #6b7280; font-size: 13px; margin-bottom: 28px; }
         .divider { border: none; border-top: 1px solid #f1ede4; margin-bottom: 24px; }
-        .form-group { margin-bottom: 18px; }
+        .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: #6b7280; margin-bottom: 14px; }
+        .form-group { margin-bottom: 20px; }
         label { display: block; font-size: 13px; font-weight: 500; color: #0f1f3d; margin-bottom: 8px; }
-        input, select { width: 100%; padding: 13px 16px; border: 1.5px solid #e0dbd0; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; color: #0f1f3d; background: white; outline: none; transition: border-color 0.2s; }
-        input:focus, select:focus { border-color: #c9a84c; }
-        button[type=submit] { width: 100%; padding: 14px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
-        button[type=submit]:hover { background: #1a3260; }
+        input[type=text], input[type=number], select { width: 100%; padding: 13px 16px; border: 1.5px solid #e0dbd0; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; color: #0f1f3d; background: white; outline: none; transition: border-color 0.2s; }
+        input:focus, select:focus { border-color: #c9a84c; box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+
+        /* FILE UPLOAD */
+        .file-upload { border: 2px dashed #e0dbd0; border-radius: 12px; padding: 28px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; }
+        .file-upload:hover { border-color: #c9a84c; background: rgba(201,168,76,0.03); }
+        .file-upload input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+        .file-icon { font-size: 32px; margin-bottom: 8px; }
+        .file-label { font-size: 14px; font-weight: 500; color: #0f1f3d; margin-bottom: 4px; }
+        .file-hint { font-size: 12px; color: #9ca3af; }
+
+        /* PREVIEW */
+        .preview-box { display: none; margin-top: 14px; }
+        .preview-box img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+
+        /* CATEGORIES GRID */
+        .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+        .cat-option { border: 2px solid #e0dbd0; border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .cat-option:hover { border-color: #c9a84c; }
+        .cat-option.selected { border-color: #0f1f3d; background: #0f1f3d; color: white; }
+        .cat-option input[type=radio] { display: none; }
+        .cat-icon { font-size: 22px; margin-bottom: 4px; }
+        .cat-name { font-size: 12px; font-weight: 500; }
+
+        .submit-btn { width: 100%; padding: 15px; background: #0f1f3d; color: #c9a84c; border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; margin-top: 8px; }
+        .submit-btn:hover { background: #1a3260; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,31,61,0.2); }
+
+        /* TIPS BOX */
+        .tips-box { width: 280px; flex-shrink: 0; align-self: flex-start; }
+        .tip-card { background: white; border-radius: 14px; padding: 22px; box-shadow: 0 4px 24px rgba(15,31,61,0.10); border: 1px solid rgba(15,31,61,0.07); margin-bottom: 16px; }
+        .tip-card h3 { font-size: 14px; font-weight: 600; color: #0f1f3d; margin-bottom: 12px; }
+        .tip-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #6b7280; margin-bottom: 8px; line-height: 1.5; }
+        .tip-dot { width: 6px; height: 6px; background: #c9a84c; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
     </style>
 </head>
 <body>
 
     <div class="header">
         <div class="logo">RAYMAN <span>ADMIN</span></div>
-        <a href="/dashboard/" class="back">← Dashboard</a>
+        <div class="nav">
+            <a href="/dashboard/">← Dashboard</a>
+            <a href="/dashboard/#items">Voir les items</a>
+        </div>
     </div>
 
     <div class="page">
-        <div class="box">
-            <h1>Ajouter un article</h1>
-            <p class="subtitle">Remplissez les informations de l'article</p>
+
+        <!-- FORMULAIRE -->
+        <div class="form-box">
+            <h1>Ajouter un véhicule</h1>
+            <p class="subtitle">Remplissez les informations du véhicule à ajouter au catalogue</p>
             <hr class="divider">
 
             <form method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
+
+                <p class="section-label">Informations du véhicule</p>
+
                 <div class="form-group">
-                    <label>Nom de l'article</label>
-                    <input type="text" name="name" placeholder="Ex: BMW X5" required>
+                    <label>Nom du véhicule</label>
+                    <input type="text" name="name" placeholder="Ex: BMW X5, Mercedes Classe C..." required>
                 </div>
+
                 <div class="form-group">
-                    <label>Prix (MAD / jour)</label>
-                    <input type="number" name="price" placeholder="Ex: 500" required>
+                    <label>Prix de location (MAD / jour)</label>
+                    <input type="number" name="price" placeholder="Ex: 500" min="1" required>
                 </div>
-                <div class="form-group">
-                    <label>Catégorie</label>
-                    <select name="category" required>
-                        {% for category in categories %}
-                        <option value="{{ category.id }}">{{ category.name }}</option>
-                        {% endfor %}
-                    </select>
+
+                <hr class="divider">
+                <p class="section-label">Catégorie</p>
+
+                <!-- CATEGORIES VISUELLES -->
+                <div class="cat-grid">
+                    {% for category in categories %}
+                    <div class="cat-option" onclick="selectCat(this, '{{ category.id }}')">
+                        <input type="radio" name="category" value="{{ category.id }}" {% if forloop.first %}checked{% endif %}>
+                        <div class="cat-icon">
+                            {% if category.name == '4x4' %}🚙
+                            {% elif category.name == 'Berline' %}🚗
+                            {% elif category.name == 'Van' %}🚐
+                            {% elif category.name == 'SUV' %}🚘
+                            {% elif category.name == 'Citadine' %}🚕
+                            {% else %}🚗{% endif %}
+                        </div>
+                        <div class="cat-name">{{ category.name }}</div>
+                    </div>
+                    {% endfor %}
                 </div>
-                <div class="form-group">
-                    <label>Image (optionnel)</label>
-                    <input type="file" name="image" accept="image/*">
+
+                <hr class="divider">
+                <p class="section-label">Photo du véhicule</p>
+
+                <div class="file-upload" id="fileUpload">
+                    <input type="file" name="image" accept="image/*" onchange="previewImage(this)">
+                    <div class="file-icon">📷</div>
+                    <div class="file-label">Cliquez pour ajouter une photo</div>
+                    <div class="file-hint">JPG, PNG — Max 5MB (optionnel)</div>
                 </div>
-                <button type="submit">+ Ajouter l'article</button>
+                <div class="preview-box" id="previewBox">
+                    <img id="previewImg" src="" alt="Aperçu">
+                </div>
+
+                <button type="submit" class="submit-btn">🚗 Ajouter au catalogue</button>
             </form>
         </div>
+
+        <!-- CONSEILS -->
+        <div class="tips-box">
+            <div class="tip-card">
+                <h3>💡 Conseils</h3>
+                <div class="tip-item"><div class="tip-dot"></div> Utilisez le vrai nom du modèle (ex: BMW X5 2023)</div>
+                <div class="tip-item"><div class="tip-dot"></div> Le prix doit être en MAD par jour</div>
+                <div class="tip-item"><div class="tip-dot"></div> Choisissez la catégorie la plus proche du véhicule</div>
+                <div class="tip-item"><div class="tip-dot"></div> Une photo de bonne qualité attire plus de clients</div>
+            </div>
+            <div class="tip-card">
+                <h3>📋 Catégories</h3>
+                <div class="tip-item"><div class="tip-dot"></div> <strong>4x4</strong> — Tout-terrain, grande garde au sol</div>
+                <div class="tip-item"><div class="tip-dot"></div> <strong>Berline</strong> — Confort et élégance</div>
+                <div class="tip-item"><div class="tip-dot"></div> <strong>Van</strong> — Famille ou groupe</div>
+                <div class="tip-item"><div class="tip-dot"></div> <strong>SUV</strong> — Polyvalent urbain/route</div>
+                <div class="tip-item"><div class="tip-dot"></div> <strong>Citadine</strong> — Petite et économique</div>
+            </div>
+        </div>
+
     </div>
+
+    <script>
+        // Sélection catégorie visuelle
+        function selectCat(el, id) {
+            document.querySelectorAll('.cat-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            el.querySelector('input').checked = true;
+        }
+
+        // Initialiser la première catégorie sélectionnée
+        document.querySelector('.cat-option')?.classList.add('selected');
+
+        // Aperçu image
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('previewBox').style.display = 'block';
+                    document.getElementById('fileUpload').style.borderColor = '#c9a84c';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
 
 </body>
 </html>
